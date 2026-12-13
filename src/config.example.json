@@ -1,0 +1,50 @@
+{
+  "_LEIA": "Copie este arquivo para config.json e preencha com os dados da SUA empresa. O config.json nunca vai para o git. Nenhum dado de cliente fica aqui.",
+
+  "cnpj_prestador": "00.000.000/0000-00",
+  "_cnpj_prestador": "Usado só pelo Configurar_Certificado.ps1 para achar o seu certificado digital. O prestador da nota vem do login no portal.",
+
+  "CODIGOS_CONFIRMADOS": false,
+  "_CODIGOS_CONFIRMADOS": "Enquanto for false, o programa avisa que os códigos abaixo não foram confirmados. Confira com seu contador e mude para true.",
+
+  "_perfil": "EXEMPLO: psicologia, Simples Nacional, atendimento presencial no estabelecimento. Troque pelos códigos da sua atividade.",
+  "municipio_prestacao": "São Paulo/SP",
+  "regime_apuracao": "Regime de apuração dos tributos federais e municipal pelo Simples Nacional",
+  "codigo_tributacao_nacional": "04.16.01",
+  "codigo_complementar_municipal": "04.16.01.001",
+  "item_nbs": "123019800",
+  "codigo_indicador_operacao": "030101",
+  "ibs_cbs_cst": "200",
+  "ibs_cbs_classificacao": "200029",
+  "descricao_padrao": "Serviços de psicologia",
+
+  "planilha": "planilha_clientes.xlsx",
+  "aba_planilha": "",
+  "colunas": {
+    "nome": ["nome", "cliente", "nome do cliente", "nome completo"],
+    "cpf": ["cpf", "cpf do cliente", "cpf/cnpj", "documento"],
+    "valor": ["valor", "valor do servico", "valor do serviço", "valor (r$)", "valor r$"],
+    "data": ["data de competencia", "competencia", "data", "data do atendimento"],
+    "descricao": ["descricao", "descrição", "descricao do servico", "descrição do serviço", "servico"],
+    "email": ["email", "e-mail", "email do cliente", "e-mail do cliente"]
+  },
+
+  "navegador": "msedge",
+  "_navegador": "msedge (Microsoft Edge), chrome (Google Chrome) ou brave (Brave), instalados no PC.",
+  "modo_navegador": "pipe",
+  "_modo_navegador": "pipe = navegador aberto pelo programa sem porta de rede (mais seguro, padrão). cdp = reserva com porta de depuração, só se o login com certificado falhar no pipe.",
+  "url_emissao": "https://www.nfse.gov.br/EmissorNacional/DPS/Pessoas",
+  "login_automatico_certificado": true,
+
+  "email": {
+    "enviar_apos_emitir": true,
+    "remetente": "notas@exemplo.com",
+    "remetente_nome": "Sua Empresa",
+    "assunto": "Nota fiscal de serviço",
+    "frases_fixas": "Este é um envio automático, por favor não responda.",
+    "assinatura": "Atenciosamente,\nSua Empresa\nCNPJ 00.000.000/0000-00",
+    "smtp_host": "smtp.gmail.com",
+    "smtp_porta": 465
+  },
+  "_email": "Envio do PDF ao cliente depois da emissão. A janela local 'ENVIAR AGORA?' é sempre exibida. A senha de app NÃO fica aqui: rode Configurar_Email.bat."
+}

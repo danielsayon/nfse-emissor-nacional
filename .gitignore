@@ -1,0 +1,43 @@
+# ==== DADOS SIGILOSOS — NUNCA VERSIONAR ====
+# Configuração real (use config.example.json como modelo)
+config.json
+.env
+*.local.*
+
+# Lista local de termos proibidos (nomes, CNPJ, e-mails etc.)
+.sigilo-local.txt
+
+# Planilhas de clientes
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.ods
+
+# Notas emitidas e PDFs
+Notas_Salvas*/
+*.pdf
+*.xml
+
+# Logs, diagnósticos e controle de envio
+*.log
+diagnostico/
+enviados.json
+*_enviados.json
+
+# Certificados e credenciais
+*.pfx
+*.p12
+*.pem
+*.cer
+*.key
+
+# Sessão do navegador e travas
+perfil_navegador/
+*.pid
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
