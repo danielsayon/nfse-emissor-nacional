@@ -796,8 +796,9 @@ def montar_telas(cfg, d, diagnostico=False):
     )
     return [
         ("Pessoas", [
-            {"tipo": "radio", "secao": "Informações Gerais", "pergunta": "Preencher as informações IBS/CBS", "opcao": "Sim"},
+            # O portal mostra a pergunta do IBS/CBS só DEPOIS da data (mudou em dez/2026): data primeiro.
             {"tipo": "data", "secao": "Informações Gerais", "campo": "Data de Competência", "valor": d["data"]},
+            {"tipo": "radio", "secao": "Informações Gerais", "pergunta": "Preencher as informações IBS/CBS", "opcao": "Sim"},
             {"tipo": "radio", "secao": "Emitente da NFS-e", "pergunta": "Você irá emitir esta NFS-e como", "opcao": "Prestador/Fornecedor"},
             {"tipo": "select", "secao": None, "campo": "Regime de Apuração dos Tributos no Simples Nacional",
              "valor": cfg.get("regime_apuracao", "Regime de apuração dos tributos federais e municipal pelo Simples Nacional"), "primeira_opcao": True},
@@ -817,19 +818,28 @@ def montar_telas(cfg, d, diagnostico=False):
             {"tipo": "select", "secao": None, "campo": "Código Complementar Municipal", "valor": cfg["codigo_complementar_municipal"], "opcional": True},
             {"tipo": "radio", "secao": None, "pergunta": "O serviço/fornecimento prestado é um caso de", "opcao": "Não"},
             {"tipo": "select", "secao": None, "campo": "Item da NBS correspondente ao serviço/fornecimento prestado", "valor": cfg["item_nbs"]},
+            # IBS/CBS passou para a tela Serviço (dez/2026). CST primeiro: a lista de classificação depende dele.
+            {"tipo": "select", "secao": None, "campo": "Código de Situação Tributária", "valor": cfg["ibs_cbs_cst"]},
+            {"tipo": "select", "secao": None, "campo": "Código de Classificação Tributária", "valor": cfg["ibs_cbs_classificacao"]},
             {"tipo": "select", "secao": None, "campo": "Código indicador da operação", "valor": cfg["codigo_indicador_operacao"]},
             {"tipo": "texto", "secao": None, "campo": "Descrição do Serviço/Fornecimento", "valor": d["descricao"]},
         ]),
         ("Valores", [
             {"tipo": "numero", "secao": "Valores do Fornecimento/Serviço Prestado", "campo": "Valor da operação/serviço prestado", "valor": d["valor"]},
-            {"tipo": "radio", "secao": "Tributação Municipal",
+            # Busca pela própria pergunta (o título da seção mudou no portal em dez/2026).
+            {"tipo": "radio", "secao": None,
              "pergunta": "A exigibilidade do recolhimento do ISSQN devido nesta operação está suspensa", "opcao": "Não", "opcional": True},
-            {"tipo": "radio", "secao": "Tributação Municipal",
+            {"tipo": "radio", "secao": None,
              "pergunta": "Há retenção do ISSQN pelo Tomador ou pelo Intermediário", "opcao": "Não"},
-            {"tipo": "radio", "secao": "Tributação Municipal",
+            {"tipo": "radio", "secao": None,
              "pergunta": "Este serviço prestado está amparado por algum benefício municipal", "opcao": "Não", "opcional": True},
-            {"tipo": "select", "secao": "IBS/CBS", "campo": "Código de Situação Tributária", "valor": cfg["ibs_cbs_cst"]},
-            {"tipo": "select", "secao": "IBS/CBS", "campo": "Código de Classificação Tributária", "valor": cfg["ibs_cbs_classificacao"]},
+            # Seção nova (dez/2026) "Ajuste da base de cálculo do ISSQN e/ou IBS/CBS": Não (sem dedução/redução).
+            {"tipo": "radio", "secao": None,
+             "pergunta": "Será aplicado algum tipo de ajuste à base de cálculo do ISSQN e/ou IBS/CBS", "opcao": "Não", "opcional": True},
+            # "Outros Tributos" (PIS/COFINS, retenções, IRRF...): ficam em branco.
+            # IBS/CBS ficava aqui antes; hoje está na tela Serviço. Opcionais: se ainda aparecerem, preenche.
+            {"tipo": "select", "secao": "IBS/CBS", "campo": "Código de Situação Tributária", "valor": cfg["ibs_cbs_cst"], "opcional": True},
+            {"tipo": "select", "secao": "IBS/CBS", "campo": "Código de Classificação Tributária", "valor": cfg["ibs_cbs_classificacao"], "opcional": True},
             # Valor Aproximado dos Tributos: o portal preenche sozinho (percentuais Federal/Estadual/Municipal). Não mexer.
         ]),
     ]

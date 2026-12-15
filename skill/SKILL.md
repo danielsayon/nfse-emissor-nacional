@@ -62,10 +62,17 @@ Dados de clientes (nome, CPF, e-mail, valores, datas, descrições) **nunca** po
 - Colunas da planilha: obrigatórias Nome e CPF; E-mail, Valor, Data de competência e Descrição opcionais (mapeamento por apelidos em `colunas`). Sem descrição/data, a janela local avisa e usa `descricao_padrao` / data de hoje.
 - Valor Aproximado dos Tributos: NÃO mexer — o portal preenche sozinho.
 
+## Passo a passo preenchido (ordem atual do portal, dez/2026)
+
+Pessoas: **Data de competência primeiro** (a pergunta do IBS/CBS só aparece depois dela); IBS/CBS = Sim; Emitir como Prestador/Fornecedor; Regime de apuração (`regime_apuracao` no config; se o texto não bater, usa a primeira opção depois de "Selecione..."); Compra governamental = Não; Tomador no Brasil + CPF do cliente (clica na lupa) + e-mail; Destinatário é o próprio adquirente = Sim; Intermediário não informado.
+Serviço: País Brasil; **Município primeiro** (`municipio_prestacao`); Código de Tributação Nacional; Código Complementar Municipal; Imunidade/exportação/não incidência = Não; Item da NBS; **IBS/CBS: CST e depois Classificação** (passaram para esta tela em dez/2026; a lista de classificação depende do CST); Indicador da operação; Descrição.
+Valores: Valor da operação/serviço prestado; ISSQN com exigibilidade suspensa = Não, retenção = Não, benefício municipal = Não (o programa busca pela pergunta, porque o título da seção mudou); **Ajuste da base de cálculo do ISSQN e/ou IBS/CBS = Não** (seção nova); Outros Tributos em branco; CST/Classificação aqui só se o portal ainda mostrar (opcional). Valor Aproximado dos Tributos: não mexer.
+
 ## Como o portal funciona
 
 - Listas: **Select2** (Município, Código de Tributação Nacional) e **Chosen** (Complementar, NBS, Indicador, CST, Classificação). O `<select>` original fica escondido; o programa escolhe via jQuery (`val().trigger('change')` + `chosen:updated`) e confere pelo texto visível (`.select2-selection__rendered`, `.chosen-single span`).
-- Cascatas: Município → Código de Tributação → Complementar; CST → Classificação. Escolha o Município primeiro: o Código de Tributação fica desativado até lá.
+- Cascatas: Município → Código de Tributação → Complementar; CST → Classificação. Escolha o Município primeiro: o Código de Tributação fica desativado e vazio até lá.
+- O portal muda a ordem e os títulos das seções com frequência. Quando um campo falhar, rode `Diagnostico.bat` e ajuste a ordem em `montar_telas()`; prefira buscar pela pergunta (`"secao": None`) a depender do título da seção.
 - Depois do login o portal cai em `/EmissorNacional/Dashboard`; a tela de emissão é **só** `/DPS/Pessoas` (outras páginas `/DPS/`, como `/DPS/NFSe/Index`, fazem o programa reabrir a emissão).
 - Navegador — **modo `pipe` (padrão, `"modo_navegador": "pipe"`)**: o Playwright abre o Edge (`channel=msedge`, perfil `perfil_navegador/`) por canal interno, **sem porta de rede**. O Edge é processo filho do programa: depois da emissão e do envio, o programa espera (com `wait_for_timeout`) o usuário fechar o navegador. Na abertura, fecha um Edge antigo que tenha ficado com a porta de depuração, para liberar o perfil.
 - **Modo reserva `"cdp"`**: Edge normal com porta de depuração, conectado via CDP. Menos seguro (qualquer programa do computador pode se conectar à porta enquanto ela está aberta); use só se o login com certificado falhar no modo pipe.
